@@ -1,0 +1,234 @@
+# Week 15: Objects at work, a student registration system
+
+> **Note:** This README covers Monday 11/30 and Wednesday 12/2. It will
+> be updated with material from Friday 12/4's class meeting.
+
+## Monday 11/30: Why objects?
+
+Monday was a review of the course, working backwards from objects to
+where programming started.
+
+- **What an object is:** a program with attitude. It bundles its own
+  data and its own behavior.
+- **Why structure emerged:** code in the 1950s was monolithic, thousands
+  of lines with no breaks, like a book with no chapters. Subroutines and
+  procedures (today's functions and methods) brought decomposition and
+  modularity. We revisited the Caesar cipher as a data-in/data-out
+  function ("hello" → "ifmmp", "IBM" → "HAL").
+- **Where objects came from:** the telephone network. A phone call
+  behaves like an object, and the signaling system ("is the phone off
+  the hook?") was an early form of message passing between objects.
+- **Entity relationship modeling:** we sketched a university on the
+  board with Person, Student, Professor, Course and Registration. Objects
+  let us design and critique a system on paper and catch errors before
+  writing thousands of lines of code.
+
+## Wednesday 12/2: From diagram to code
+
+On Wednesday we turned the diagram into Python classes. The focus was
+**data integrity**, which is what databases are built to enforce.
+
+### The entities
+
+```
+                 Person  (name, age, id)
+                /      \
+         Student        Professor
+        (+ major)       (+ department)
+
+   Student ──────<  Registration  >────── Course
+                         ^
+                         |
+                     Professor
+```
+
+The crow's foot (`──<`) means "many": a student may register for zero,
+one or many courses, a professor may teach many courses, and a course
+has many registrations.
+
+| File | What it holds |
+|---|---|
+| `Person.py` | Abstract base class: name, age, and a unique `id` |
+| `Student.py` | A `Person` with a `major` |
+| `Professor.py` | A `Person` with a `department` |
+| `Course.py` | A `name` and a `code` (e.g. `COMP 170`), the code being the course's ID |
+| `Registration.py` | The transaction that links one student, one course and one professor |
+| `registration_system.py` | Where everything comes together: sample professors, students and courses |
+
+Every class has a `__str__`, so `print()` shows a readable description
+of any object.
+
+### Key ideas
+
+- **Why a registration includes the professor.** At a small college
+  where every course has one instructor, student + course would be
+  enough. COMP 170 has several sections, each with a different
+  instructor, so the registration must say which section. Design
+  decisions like this depend on the client.
+- **What a registration must record.** Room and time are details of a
+  section. What belongs on a transcript is the **grade**, the
+  **credits**, and **when** it happened (semester and year).
+- **Every transaction is timestamped.** Dining hall swipes, phone call
+  logs and credit card charges all record *when*. For a course, the
+  timestamp is the semester and year.
+- **Store IDs, not whole objects.** A full `Student` object is like the
+  student's entire paper folder: application, essay, letters. A
+  registration only needs to know *who*, so it stores the student's
+  `id`. That also keeps memory use down, and memory is a resource to
+  respect even when it is cheap.
+- **Names are not unique; IDs are.** `registration_system.py` has two
+  different students named John Smith, and a professor and a student
+  who are both named Maria Garcia. Only their `id` values tell them
+  apart.
+- **Designing IDs is hard.** Our IDs are sequential: each new person
+  gets the last ID plus one, from a counter shared by the whole `Person`
+  class. That is fine for a demo but poor in practice:
+  - Sequential IDs are predictable. If ID + 1 is always valid, an
+    attacker is halfway to stealing an identity.
+  - Building meaning into numbers ("1000–4999 are faculty, 5000+ are
+    students") fails when a range runs out, and only the original
+    designer remembers the rule.
+  - IDs must never be recycled, or old transcripts would point to the
+    wrong person.
+
+  Real systems plan for growth (Social Security numbers), mix letters
+  and digits (license plates), or use resettable prefixes such as a
+  two-digit year.
+
+## Final assignment
+
+The final assignment has two parts: a technical part (register students
+and assign grades) and a reflection in which you propose your final
+course grade.
+
+### Due dates
+
+| What | Due |
+|---|---|
+| Part 1: technical | **Sunday 12/6, 11:59 PM** |
+| Part 2: final grade reflection | **Thursday 12/10, 11:00 AM** |
+
+The technical part is due 12/6 so that it does not get in the way of
+your other finals. The reflection is due at 11:00 AM on 12/10, the
+official end time of this course's final exam if we were sitting for
+one.
+
+If you prefer, you may turn in the technical part **together with your
+reflection** by 11:00 AM on 12/10.
+
+## Part 1: Register students and assign grades
+
+Add two functions to `registration_system.py`. Keep all registrations in
+a list named `registrations` in that file.
+
+### (a) Register a student for a course
+
+```python
+def register(student_id, course_code, professor_id, semester, year, credits):
+    ...
+```
+
+Create a `Registration`, fill in its semester, year and credits, add it
+to `registrations`, and return it.
+
+Before registering, protect the integrity of the data:
+
+- `student_id` must belong to a **student**, and `professor_id` to a
+  **professor**. Remember that both come from the same ID counter.
+- `course_code` must be a course that exists in `courses`.
+- A student cannot be registered for the same course in the same
+  semester and year twice.
+
+If any check fails, do not register. Print a helpful message and return
+`None`.
+
+### (b) Assign a grade
+
+```python
+def assign_grade(student_id, course_code, semester, year, grade):
+    ...
+```
+
+Find the student's registration for that course, semester and year, and
+set its `grade`. Return the updated registration.
+
+- If there is no such registration, print a helpful message and return
+  `None`. You cannot grade a course the student did not take.
+- Accept only valid letter grades: `A`, `A-`, `B+`, `B`, `B-`, `C+`, `C`,
+  `C-`, `D+`, `D`, `F`.
+
+### Requirements
+
+- Every function you write has a **docstring** that says what it does,
+  what it takes and what it returns, plus comments that explain the
+  steps that are not obvious.
+- Work with IDs, not names. Registering "John Smith" is ambiguous;
+  registering student `1003` is not.
+- Under `if __name__ == "__main__":`, show that your functions work:
+  - Register several students, including **both** John Smiths in the
+    same course.
+  - Assign grades, then print every registration.
+  - Show at least one registration being refused (for example, using a
+    professor's ID as a student) and one grade being refused.
+
+## Part 2: Final reflection and grade proposal
+
+As with the midterm reflection ([Week 7](../week07/README.md)), your
+grade in this course is not added up from scores on individual
+assignments. You propose it, based on your own honest account of how you
+engaged with the course, and I review it. This essay is that account for
+the whole term.
+
+Write your reflection as a single essay, not a checklist, of roughly
+400–600 words. Cover each of the areas below with specific detail: not
+just a number, but what that number says about how you engaged with the
+course. Submit it through Sakai by **11:00 AM on Thursday 12/10**.
+
+### What to cover
+
+**Attendance.** How many class meetings did you miss this term, and how
+does that compare with the course's attendance policy? If you missed
+meetings, say why in as much or as little detail as you are comfortable
+sharing, and how you made up what you missed.
+
+**Homework submission.** How many assignments did you submit, and how
+many, if any, did you miss? Include Part 1 of this final assignment. If
+you missed one, what happened, and did you try to catch up even without
+credit for it?
+
+**Adherence to feedback.** This is the heart of how ungrading works in
+this course: progress is measured by whether the issues identified in
+feedback on one assignment show up again in the next. Look back over all
+the feedback you received this term. Did you make the same mistake,
+technical or otherwise, more than once? Be specific about which issue,
+and whether you changed how you worked in response.
+
+**Time spent outside class.** Roughly how many hours per week, outside
+of class meetings, did you spend on this course: reading, practicing,
+working on assignments? Was that consistent from week to week, or did it
+vary? If you are not sure, say so rather than guessing a number that
+sounds better.
+
+**Class participation and engagement.** Did you offer to answer
+questions in class, especially when you were not sure you had the exact
+right answer? Did you stay engaged during class rather than distracted
+by your phone, laptop or other activities?
+
+**Since the midterm.** Reread your midterm reflection. Where did you
+start the term, where are you now, and how well did you meet the
+expectations set at the beginning of the course? If your midterm
+reflection included a plan to improve, did you follow it?
+
+### Proposing your final grade
+
+Based on your answers above, propose a final course grade of **A, B, C,
+D or F**. If your term was a mix, doing well in some areas and not in
+others, say so plainly and propose the grade that best reflects the
+overall picture, with your reasoning. As with every reflection in this
+course, your proposal is a starting point for my own determination, not
+a final grade.
+
+**End your reflection with this exact statement, filling in the
+blank:**
+
+> For the reasons above, I propose that my final course grade is ___
