@@ -180,7 +180,7 @@ engaged with the course, and I review it. This essay is that account for
 the whole term.
 
 Write your reflection as a single essay, not a checklist, of roughly
-400–600 words. Cover each of the areas below with specific detail: not
+200–400 words. Cover each of the areas below with specific detail: not
 just a number, but what that number says about how you engaged with the
 course. Submit it through Sakai by **11:00 AM on Thursday 12/10**.
 
@@ -232,3 +232,20 @@ a final grade.
 blank:**
 
 > For the reasons above, I propose that my final course grade is ___
+
+## Reading
+
+- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 11, "Objects"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch11.html):
+  objects and classes, the main reading for this week. Read it alongside
+  `Person.py`, `Student.py`, `Professor.py`, `Course.py` and
+  `Registration.py`, looking for: classes and `__init__`, inheritance and
+  `super()`, class attributes (like `Person`'s shared ID counter), and
+  special methods such as `__str__`.
+- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 8, "Lists"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch08.html):
+  the `professors`, `students`, `courses` and `registrations` lists in
+  `registration_system.py`.
+- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 10, "Functions"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch10.html):
+  for writing `register` and `assign_grade`.
+- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 14, "Type Hints and Documentation"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch14.html):
+  the type hints used throughout this week's classes, and the docstrings
+  every function you write must have.
