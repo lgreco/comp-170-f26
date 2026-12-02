@@ -125,6 +125,14 @@ its own assignment, even if you turn them in at the same time.
 Add two functions to `registration_system.py`. Keep all registrations in
 a list named `registrations` in that file.
 
+**You are encouraged to have your preferred AI system do the coding.**
+Instead of writing the code yourself, write a prompt that gets the AI to
+produce a `registration_system.py` that meets everything below. Your
+prompt is the main work of Part 1: say clearly what the functions must
+do, which checks they must make, and which rules the code must follow.
+Then run the result and make sure it works. You may also write the code
+by hand if you prefer.
+
 ### (a) Register a student for a course
 
 ```python
@@ -180,6 +188,21 @@ set its `grade`. Return the updated registration.
   - Assign grades, then print every registration.
   - Show at least one registration being refused (for example, using a
     professor's ID as a student) and one grade being refused.
+
+These requirements apply whether you or an AI wrote the code.
+
+### What to submit for Part 1
+
+Upload to the **Part 1** assignment in Sakai:
+
+- `registration_system.py`, the version you built with the help of AI
+  (or by hand).
+- `prompt.txt`, a plain text file with the prompt or prompts you gave
+  the AI. If you refined your prompt over several tries, include each
+  one, in order.
+
+If you do not submit a `prompt.txt`, I will assume you wrote the code
+yourself.
 
 ## Part 2: Final reflection and grade proposal
 
