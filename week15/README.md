@@ -113,8 +113,12 @@ your other finals. The reflection is due at 11:00 AM on 12/10, the
 official end time of this course's final exam if we were sitting for
 one.
 
-If you prefer, you may turn in the technical part **together with your
-reflection** by 11:00 AM on 12/10.
+If you prefer, you may turn in the technical part **at the same time as
+your reflection**, by 11:00 AM on 12/10.
+
+There are **two Sakai assignments** for this final week: **Part 1** for
+the technical work and **Part 2** for the reflection. Submit each part to
+its own assignment, even if you turn them in at the same time.
 
 ## Part 1: Register students and assign grades
 
@@ -162,6 +166,12 @@ set its `grade`. Return the updated registration.
 - Every function you write has a **docstring** that says what it does,
   what it takes and what it returns, plus comments that explain the
   steps that are not obvious.
+- **Single-return rule, no exceptions for guard conditions.** Each
+  function has exactly one `return`. Express a failed check with a
+  pessimistic default that is overwritten only when every check passes:
+  for example, set `result = None` first, set `result` to the new
+  registration only if all the checks pass, and `return result` once at
+  the end. No early `return`.
 - Work with IDs, not names. Registering "John Smith" is ambiguous;
   registering student `1003` is not.
 - Under `if __name__ == "__main__":`, show that your functions work:
@@ -182,14 +192,32 @@ the whole term.
 Write your reflection as a single essay, not a checklist, of roughly
 200–400 words. Cover each of the areas below with specific detail: not
 just a number, but what that number says about how you engaged with the
-course. Submit it through Sakai by **11:00 AM on Thursday 12/10**.
+course. Submit it to the **Part 2** assignment in Sakai by **11:00 AM on
+Thursday 12/10**.
 
 ### What to cover
 
 **Attendance.** How many class meetings did you miss this term, and how
-does that compare with the course's attendance policy? If you missed
-meetings, say why in as much or as little detail as you are comfortable
-sharing, and how you made up what you missed.
+does that compare with the [course attendance policy](https://lgreco.github.io/cdp/COMP170/organization.html#attendance-policy-attendance-is-required)?
+If you missed meetings, say why in as much or as little detail as you
+are comfortable sharing, and how you made up what you missed.
+
+Count your absences the way the policy does:
+
+- Arriving 5 or more minutes late, or leaving 5 or more minutes early,
+  counts as a missed class.
+- Absences the university classifies as excused do not count. Letting me
+  know ahead of time is appreciated, but it does not make an absence
+  excused.
+
+The policy allows about 10% of class meetings, roughly five sessions in
+our Monday/Wednesday/Friday schedule. For your proposal, that means:
+
+- **5 or fewer absences** are within the policy.
+- **6–10 absences** (more than 10% of meetings) have a serious impact on
+  your final grade and **cannot justify an A**.
+- **11 or more absences** (more than a quarter of meetings) **result in
+  an F**.
 
 **Homework submission.** How many assignments did you submit, and how
 many, if any, did you miss? Include Part 1 of this final assignment. If
@@ -209,10 +237,19 @@ working on assignments? Was that consistent from week to week, or did it
 vary? If you are not sure, say so rather than guessing a number that
 sounds better.
 
-**Class participation and engagement.** Did you offer to answer
-questions in class, especially when you were not sure you had the exact
-right answer? Did you stay engaged during class rather than distracted
-by your phone, laptop or other activities?
+**Class participation and engagement.** This area carries particular
+weight. Showing up is not the same as taking part. Describe, with
+specific examples, how you:
+
+- **asked questions**, in class or outside it, when something was not
+  clear;
+- **offered to answer questions**, especially when you were not sure you
+  had the exact right answer;
+- **showed active participation**: following along, contributing to
+  discussions and live coding, and staying engaged rather than
+  distracted by your phone, laptop or other activities.
+
+If your participation was not what you hoped, say so honestly.
 
 **Since the midterm.** Reread your midterm reflection. Where did you
 start the term, where are you now, and how well did you meet the
@@ -222,7 +259,12 @@ reflection included a plan to improve, did you follow it?
 ### Proposing your final grade
 
 Based on your answers above, propose a final course grade of **A, B, C,
-D or F**. If your term was a mix, doing well in some areas and not in
+D or F**. Your proposal must respect the attendance policy: with 6–10
+absences you cannot propose an A, and 11 or more absences mean an F,
+whatever the rest of your reflection says.
+Within those limits, weigh class participation and engagement heavily.
+
+If your term was a mix, doing well in some areas and not in
 others, say so plainly and propose the grade that best reflects the
 overall picture, with your reasoning. As with every reflection in this
 course, your proposal is a starting point for my own determination, not
@@ -235,17 +277,17 @@ blank:**
 
 ## Reading
 
-- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 11, "Objects"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch11.html):
-  objects and classes, the main reading for this week. Read it alongside
+- Lubanovic, *Introducing Python*, 3rd edition, Ch. 11, "Objects": [objects, classes and inheritance](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch11.html):
+  the main reading for this week. Read it alongside
   `Person.py`, `Student.py`, `Professor.py`, `Course.py` and
   `Registration.py`, looking for: classes and `__init__`, inheritance and
   `super()`, class attributes (like `Person`'s shared ID counter), and
   special methods such as `__str__`.
-- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 8, "Lists"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch08.html):
+- Lubanovic, *Introducing Python*, 3rd edition, Ch. 8, "Lists": [creating and using lists](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch08.html):
   the `professors`, `students`, `courses` and `registrations` lists in
   `registration_system.py`.
-- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 10, "Functions"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch10.html):
+- Lubanovic, *Introducing Python*, 3rd edition, Ch. 10, "Functions": [defining and calling functions](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch10.html):
   for writing `register` and `assign_grade`.
-- [Lubanovic, *Introducing Python*, 3rd edition, Ch. 14, "Type Hints and Documentation"](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch14.html):
+- Lubanovic, *Introducing Python*, 3rd edition, Ch. 14, "Type Hints and Documentation": [type hints and docstrings](https://learning.oreilly.com/library/view/introducing-python-3rd/9781098174392/ch14.html):
   the type hints used throughout this week's classes, and the docstrings
   every function you write must have.
